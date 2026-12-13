@@ -2,8 +2,8 @@
 
 This repository contains the statistical scripts and workflow procedures supporting the paper:
 
-> **Heterogeneous Trajectories of Fruit and Vegetable Intake Following a Behavioural Intervention in Older Adults: Secondary Analysis of the VITALUM Randomised Trial**[cite: 1]  
-> *A. Misir, V. Lima Passos, and I. Mesters*[cite: 1]
+> **Heterogeneous Trajectories of Fruit and Vegetable Intake Following a Behavioural Intervention in Older Adults: Secondary Analysis of the VITALUM Randomised Trial**  
+> *A. Misir, V. Lima Passos, and I. Mesters*
 
 ---
 
@@ -45,7 +45,7 @@ The statistical workflow is partitioned across three environments:
 
 ## 2. SAS Syntax: Latent Class Enumeration (k = 1 to 10)
 
-This macro automates the unconditional quadratic censored normal (`CNORM`) GBTM estimation across 1 to 10 trajectory groups for vegetable intake (`a1`–`a3`) and centered intake (`ac1`–`ac3`), systematically exporting the parameter estimates (`fcap_bic_*.csv`) and individual posterior assignment probabilities (`fcap_prob_*.csv`) needed for the F-CAP R scripts.
+This macro automates the unconditional cubic censored normal (`CNORM`) GBTM estimation across 1 to 10 trajectory groups for vegetable intake (`a1`–`a4`) and centred intake (`ac1`–`ac4`), systematically exporting the parameter estimates (`fcap_bic_*.csv`) and individual posterior assignment probabilities (`fcap_prob_*.csv`) needed for the F-CAP R scripts.
 
 ```sas
 /* ========================================================================== */
