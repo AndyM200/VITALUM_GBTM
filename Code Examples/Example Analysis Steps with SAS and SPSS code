@@ -58,10 +58,10 @@ This macro automates the unconditional quadratic censored normal (`CNORM`) GBTM 
 %macro run_gbtm_enumeration;
   %do k = 1 %to 10;
     
-    /* Construct polynomial order string of degree 2 for k classes */
+    /* Construct polynomial order string of degree 3 for k classes */
     %let ord = ;
     %do i = 1 %to &k;
-      %let ord = &ord 2;
+      %let ord = &ord 3;
     %end;
 
     /* Execute PROC TRAJ for k classes */
@@ -73,19 +73,19 @@ This macro automates the unconditional quadratic censored normal (`CNORM`) GBTM 
               OUTPLOT2=op2 
               OUTSTAT2=os2;
       ID ID; 
-      VAR a1-a3; 
-      INDEP t0-t2;
+      VAR a1-a4; 
+      INDEP t0-t3;
       MODEL CNORM; 
       MIN 0; 
-      MAX 500; 
+      MAX 501; 
       NGROUPS &k; 
       ORDER &ord;
       
-      VAR2 ac1-ac3; 
-      INDEP2 t0-t2;
+      VAR2 ac1-ac4; 
+      INDEP2 t0-t3;
       MODEL2 CNORM; 
-      MIN2 -210; 
-      MAX2 220; 
+      MIN2 -206; 
+      MAX2 215; 
       NGROUPS &k; 
       ORDER2 &ord;
       
@@ -128,7 +128,7 @@ Diagnostic evaluation and graphics generation are handled via the executable `.R
 * **`02_trajectory_plots.R`**: Plots trajectory shapes with empirical 95% confidence bands and assigned class proportions across 0, 25, 47, and 73 weeks.
 
 
-* **`03_cramers_v_heatmap.R`**: Computes pairwise Cramér's $V$ associations among trial arms, dietary behaviors, and determinant trajectories.
+* **`03_cramers_v_heatmap.R`**: Computes pairwise Cramér's $V$ associations among trial arms, dietary behaviours, and determinant trajectories.
 
 
 * **`04_forest_plots.R`**: Renders forest plots of adjusted Odds Ratios and 95% CIs on a logarithmic scale.
@@ -139,7 +139,7 @@ Diagnostic evaluation and graphics generation are handled via the executable `.R
 
 ## 4. SPSS Syntax: Cross-Tabulations
 
-Calculates contingency distributions and symmetric measures between assigned vegetable intake trajectory groups (`VegeRT4`) and behavioral determinant trajectory groups (e.g., habit strength `HabitVR`):
+Calculates contingency distributions and symmetric measures between assigned vegetable intake trajectory groups (`VegeRT4`) and behavioural determinant trajectory groups (e.g., habit strength `HabitVR`):
 
 ```spss
 * ==============================================================================
